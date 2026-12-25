@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, highlights, work } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base>
+  <section class="hero">
+    {site.status && <p class="status">{site.status}</p>}
+    <h1>{site.headline}</h1>
+    <div class="intro">
+      <p>{site.intro}</p>
+      <p class="actions"><a class="btn" href="#work">Explore my work</a><a href="#about">About me</a>
+        <a href={site.github}>GitHub</a>
+        {site.linkedin && <a href={site.linkedin}>LinkedIn</a>}
+        {site.resume && <a href={base + site.resume} download>Download resume</a>}</p>
+    </div>
+    <dl>{highlights.map(h => <div><dt>{h.value}</dt><dd>{h.label}</dd></div>)}</dl>
+  </section>
+  <section id="work"><h2>Selected work</h2>
+    <ul>{work.map(w => <li><h3>{w.title}</h3><p>{w.text}</p><small>{w.type}</small></li>)}</ul>
+  </section>
+  <section id="about"><h2>About me</h2>
+    <p>I studied electrical and electronics engineering, then joined Tata Consultancy Services in December 2021. Automating infrastructure and databases made me curious about the product problems behind the technical ones.</p>
+    <p>Currently exploring {site.exploring.join(', ')}.</p>
+  </section>
+  <section id="contact"><h2>Have an interesting problem to solve?</h2>
+    <p>I'm always interested in thoughtful conversations, interesting challenges and opportunities to build useful things.</p>
+    <p class="actions"><a class="btn" href={site.email ? `mailto:${site.email}` : site.github}>{site.email ? 'Email me' : 'Find me on GitHub'}</a></p>
+  </section>
+</Base>
