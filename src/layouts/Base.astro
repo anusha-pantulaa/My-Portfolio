@@ -2,35 +2,49 @@
 import '../styles/global.css';
 import { site } from '../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const title = `${site.name} | ${site.role}`;
+const title = `${site.name} — ${site.role}`;
 ---
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f3f1e9" />
   <title>{title}</title>
   <meta name="description" content={site.intro} />
-  <meta property="og:title" content={title} /><meta property="og:description" content={site.intro} />
-  <meta property="og:type" content="website" /><meta property="og:url" content={new URL(base, Astro.site)} />
-  <link rel="icon" href={`${base}favicon.svg`} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={site.intro} />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href={base + 'favicon.svg'} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet" />
-  <script is:inline>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href={base}>{site.name}</a>
-    <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
-      <button id="theme" type="button">Change theme</button></nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href={base}>AP<span>✳</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#work">Selected work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact" class="nav-contact">Let’s talk <span>↗</span></a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle colour theme">◐</button>
   </header>
   <main id="main"><slot /></main>
-  <script>
-    document.getElementById('theme')!.addEventListener('click', () => {
+  <script is:inline>
+    (() => {
       const root = document.documentElement;
-      const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      root.dataset.theme = dark ? 'light' : 'dark';
-      try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-    });
+      const saved = localStorage.getItem('anusha-theme');
+      if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+      const button = document.getElementById('theme-toggle');
+      button?.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        localStorage.setItem('anusha-theme', next);
+      });
+    })();
   </script>
 </body>
 </html>
